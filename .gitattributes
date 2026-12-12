@@ -1,0 +1,12 @@
+# Portable source checkout. The report verifies the exact published bytes.
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.jpg binary
+*.png binary
+outputs/Horizon*.html -text linguist-generated=true
+bench/baseline.html -text linguist-generated=true
+src/mesh.js linguist-generated=true
+src/optics.js linguist-generated=true
+src/vendor/three/** linguist-vendored=true
+bench/*.json linguist-generated=true
