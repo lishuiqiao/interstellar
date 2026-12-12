@@ -6,7 +6,7 @@
 
 Horizon Expedition is a **GPT 6.3 Astra test project**. Follow nine ships on a 150-second flight toward a rotating black hole, across the event horizon and out of a fictional white hole. You can board any ship, take control of the flagship, change the black hole's parameters and watch the orbit, gravity and tidal readings respond.
 
-The project tests mathematical reasoning, 3D modeling, real-time graphics, interaction design and performance optimization. Blender scripts build nine distinct hulls. Three.js, WebGL and Canvas render the flight in the browser. Web Audio synthesizes the score and engine sounds. The simulation runs offline without model calls.
+**The central question is whether GPT can combine mathematical reasoning, spatial modeling and game design in an interactive simulation whose results can be checked.** When a player changes formation near the black hole, the program must move nine ships safely and keep the bridge radar consistent with the external view. See [six capabilities and how to check them](#what-this-project-tests-in-gpt).
 
 ## Your first flight
 
@@ -38,6 +38,21 @@ The interface is in Simplified Chinese. The numbers on this browser screenshot m
 | ![Touchscreen pilot controls in landscape](docs/images/touch.jpg) | ![Gravity lab showing the trajectory, errors and input controls](docs/images/physics.jpg) |
 | **01:28 · Inside the passage** | **01:52 · Looking back at the white hole** |
 | ![A first-person view through the colored passage](docs/images/passage.jpg) | ![The fleet after emerging from the white hole](docs/images/exit.jpg) |
+
+## What this project tests in GPT
+
+These checks focus on the problems GPT tackles during development. The browser computes the orbit and renders the scene locally. Web Audio synthesizes the score and engine sounds. The downloaded simulation runs offline without calling GPT.
+
+| Capability | Development task | How to check it |
+| --- | --- | --- |
+| Mathematical reasoning and numerical methods | Solve the inbound orbit with fourth-order Runge–Kutta (RK4). Check the proper time to the horizon with an [independent integral](src/convergence.js). | Press `P` to open the gravity lab and expand 积分收敛检验. Compare time errors and observed convergence orders across six step sizes. |
+| Physical modeling and scientific judgment | Distinguish field strength, tidal acceleration differences and proper acceleration in free fall. Explain [where the Kerr model ends and fiction begins](docs/physics.en.md). | Pause at 00:57 and double the tidal baseline. The tidal difference should double while orbital position and field strength stay fixed. |
+| Spatial reasoning and geometric modeling | Build nine distinct hulls with Blender scripts. Check the minimum clearance between each pair of ships throughout the interval between frames. | Press `C` to change formation and `Tab` to inspect the smallest gap. The [spacing test](src/verify-spacing.cjs) checks all 36 pairs. |
+| Game design and complex interactions | Coordinate ship selection, cameras, autopilot, manual control and replay so each input changes only the intended state. | With autopilot on, board an escort and press `J` to preview the crossing. You should stay on that bridge. Press `M` to take control and the view should return to the flagship. |
+| Visual design and real-time rendering | Render the accretion disk, gravitational lensing, nebulae and bridge instruments with Three.js, WebGL and Canvas. | Press `3` and drag to look for seams in the nebula. Press `2` and check that the instruments stay readable against the bright disk. |
+| Algorithm optimization and performance testing | Speed up the black hole shadow calculation, check the result against a reference and measure GPU draw time separately from page frame rate. | The [optics test](src/verify-optics.cjs) found no differences across 1,022,976 quantized radii. Run it again in the [benchmark report](https://lishuiqiao.github.io/interstellar/Horizon-Performance.html). |
+
+This is a single development case study. The measurements describe the numerical accuracy, ship clearances and runtime cost of this implementation. They cannot establish a general GPT score or a ranking across models.
 
 ## Local deployment
 
