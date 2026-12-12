@@ -1,6 +1,8 @@
 # Horizon Expedition · 视界远征
 
-[简体中文](README.md) · **English**　|　[Download ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip) · [Meet the fleet](docs/images/fleet.jpg) · [Benchmark guide](bench/README.md)
+**[▶ Launch simulation](https://lishuiqiao.github.io/interstellar/)** · [Live benchmark report](https://lishuiqiao.github.io/interstellar/Horizon-Performance.html)　|　[简体中文](README.md) · **English**
+
+[Download ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip) · [Meet the fleet](docs/images/fleet.jpg) · [Benchmark guide](bench/README.md)
 
 Horizon Expedition is a **GPT 6.3 Astra test project**. Follow nine ships on a 150-second flight toward a rotating black hole, across the event horizon and out of a fictional white hole. You can board any ship, take control of the flagship, change the black hole's parameters and watch the orbit, gravity and tidal readings respond.
 
@@ -8,7 +10,7 @@ The project tests mathematical reasoning, 3D modeling, real-time graphics, inter
 
 ## Your first flight
 
-1. [Download the ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip), extract it and open **[outputs/Horizon.html](outputs/Horizon.html)** in Edge or Chrome with graphics acceleration enabled. The flight starts automatically with sound muted. GitHub's file view shows the HTML source, so open the downloaded file locally.
+1. **[Open the simulation](https://lishuiqiao.github.io/interstellar/)** in a browser. No account or installation is required. The flight starts automatically with sound muted. On a phone, use landscape mode. For offline use, [download the ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip), extract it and open `outputs/Horizon.html`.
 2. Click a hull to board that ship, or press `2` to enter the flagship's bridge. Click the speaker in the upper right to turn on audio.
 3. Press `J` to jump to **01:05** with the current camera. The fleet reaches the outer horizon about 13 seconds later. At **01:38**, press `1` to watch the fleet emerge from outside.
 
@@ -69,6 +71,8 @@ Use Python 3.9 or newer from the project root. The repository includes Three.js,
 python src/build.py
 python bench/report.py
 ~~~
+
+GitHub Pages serves the root of the [`gh-pages` branch](https://github.com/lishuiqiao/interstellar/tree/gh-pages). Run `python src/pages.py` to stage the simulation as the homepage, the sharing preview and the benchmark report in `work/pages/`. The script only generates files. To update the live site, commit and push all four files, including `.nojekyll`, to `gh-pages`. For a fork, change `BASE` in the script first.
 
 The following tests use Node.js 18 or newer with no npm packages.
 

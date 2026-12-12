@@ -1,6 +1,8 @@
 # 视界远征 · Horizon Expedition
 
-**简体中文** · [English](README.en.md)　｜　[下载项目 ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip) · [九舰图鉴](docs/images/fleet.jpg) · [性能复测](bench/README.md)
+**[▶ 在线体验](https://lishuiqiao.github.io/interstellar/)** · [在线性能报告](https://lishuiqiao.github.io/interstellar/Horizon-Performance.html)　｜　**简体中文** · [English](README.en.md)
+
+[下载项目 ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip) · [九舰图鉴](docs/images/fleet.jpg) · [性能复测](bench/README.md)
 
 这是一个 **GPT 6.3 Astra 测试项目**。一支由九艘飞船组成的舰队在 150 秒内接近旋转黑洞、越过视界，再从虚构的白洞驶向另一片星域。你可以登上任一艘舰的舰桥，也可以接管旗舰，在飞行中调整黑洞参数，观察轨道、引力和潮汐读数的变化。
 
@@ -8,7 +10,7 @@
 
 ## 第一次飞行
 
-1. [下载 ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip) 并解压，用开启图形加速的 Edge 或 Chrome 打开 **[outputs/Horizon.html](outputs/Horizon.html)**。网页会自动起航，默认静音。GitHub 上的 HTML 文件页只用于查看和下载。
+1. **[打开模拟网页](https://lishuiqiao.github.io/interstellar/)**，无需登录或安装。舰队自动起航，默认静音。手机建议横屏。想离线体验，可以[下载 ZIP](https://github.com/lishuiqiao/interstellar/archive/refs/heads/main.zip)，解压后双击 `outputs/Horizon.html`。
 2. 点击一艘飞船进入舰桥，或按 `2` 登上旗舰。点击右上角扬声器开启声音。
 3. 按 `J` 跳到 **01:05**，保留当前视角，约 13 秒后越过外视界。抵达 **01:38** 时按 `1` 切回跟拍，观察整支舰队驶出白洞。
 
@@ -69,6 +71,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory outputs
 python src/build.py
 python bench/report.py
 ~~~
+
+在线版从 [`gh-pages` 分支](https://github.com/lishuiqiao/interstellar/tree/gh-pages)的根目录发布。运行 `python src/pages.py` 可在 `work/pages/` 生成站点文件，含直接启动模拟的首页、分享预览图和性能报告。脚本仅生成文件。更新线上版本时，将该目录中的四个文件（包括 `.nojekyll`）提交并推送到 `gh-pages`。如果在自己的仓库部署，请先修改脚本中的 `BASE`。
 
 使用 Node.js 18 或更新版本执行以下独立测试，无需安装 npm 包。
 
