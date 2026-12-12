@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070f18"><title>视界远征 · 性能实测与画面对照</title>
+<style>
+:root{color-scheme:dark;--ink:#e8f4ff;--soft:#afc3d0;--muted:#829eaf;--blue:#83ebff;--amber:#f2bd7d;--rule:#7acff128;--dark:#050c14;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 75% 600px at 85% 0,#0a2639,transparent),linear-gradient(180deg,#08111b,#040b12 2000px);color:var(--ink);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}main{margin:auto;width:min(1180px,92%)}header,.line,.tools,.brand,.legend,.tabs,.right{display:flex;align-items:center;gap:14px}header,.line{justify-content:space-between;flex-wrap:wrap}header{padding:29px 0 23px;border-bottom:1px solid var(--rule)}.brand{gap:11px;font-weight:650;font-size:19px;letter-spacing:.11em;line-height:1.5}.brand small{display:block;font:10px/1.45 var(--mono);color:#b7c9d6;letter-spacing:.14em}.tools{gap:9px;flex-wrap:wrap}a{color:var(--blue);text-decoration:none}button,.btn{font:500 14px system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);padding:10px 16px;border:1px solid #97c5de40;cursor:pointer;background:#0a1a27;border-radius:6px;transition:.18s;white-space:nowrap}button:hover,.btn:hover,button[aria-pressed=true]{border-color:#84dbf377;color:var(--blue);background:#123343}button:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.primary{background:#93e9f8;color:#032130;border-color:#93e9f8;font-weight:650}.primary:hover{background:#b5f6ff;color:#062334}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.5vw,49px);letter-spacing:.035em;line-height:1.28;font-weight:640}h2{font-size:clamp(20px,2.2vw,26px);line-height:1.4;letter-spacing:.025em;font-weight:590}h3{font-size:17px;font-weight:600}p{color:var(--soft)}.hero{padding:45px 0 29px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font:12px/1.5 var(--mono);color:var(--blue);letter-spacing:.11em;margin-bottom:9px;display:flex;align-items:center;gap:10px}.eyebrow::before{content:'';width:6px;height:6px;background:var(--blue);box-shadow:0 0 10px #95eaff70;transform:rotate(45deg)}.hero p{margin-top:14px;max-width:700px}.machine{text-align:right;color:var(--muted);white-space:nowrap;font:13px/1.9 var(--mono)}.machine b{color:var(--ink);font-size:14px;font-weight:500}.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:linear-gradient(155deg,#0d2233,#09131f 90%);border-radius:10px;overflow:hidden}.stat{padding:25px clamp(16px,2.2vw,33px);position:relative}.stat+.stat{border-left:1px solid var(--rule)}.stat small{font-size:14px;color:#b6cbd8}.stat strong{display:block;font:500 clamp(30px,4vw,50px)/1.25 var(--mono);letter-spacing:-.055em;margin:9px 0 12px;color:var(--blue)}.stat strong i{font:17px var(--mono);letter-spacing:0;color:var(--ink)}.stat p{font-size:13px;line-height:1.7}.stat em{display:block;font:13px/1.6 var(--mono);font-style:normal;margin-bottom:6px;color:#d6e8f3}.stat:last-child strong{color:#e8f4ff}section{padding:37px 0;border-bottom:1px solid var(--rule)}.index{color:var(--blue);font:14px var(--mono);letter-spacing:.08em;margin-right:14px;vertical-align:middle}.tabs,.right{gap:5px;flex-wrap:wrap}.tabs button{background:transparent;border-color:transparent;color:var(--soft);padding:8px 14px}.tabs button:hover,.tabs button[aria-pressed=true]{background:#112e40;border-color:#77d9f54d;color:var(--blue)}.legend{gap:20px;color:var(--soft);font-size:13px;flex-wrap:wrap}.legend span::before{content:'';display:inline-block;height:7px;width:17px;border-radius:2px;background:var(--blue);margin-right:8px}.legend span:first-of-type::before{background:var(--amber)}.legend b{font:13px var(--mono);color:var(--ink)}.charttop{margin:22px 0 13px}.charttop h3{font-size:15px;color:#c8dce9}.chartrow{display:grid;grid-template-columns:163px 1fr 78px 78px 68px;align-items:center;column-gap:14px;min-height:42px;border-bottom:1px solid #abcde511;font:14px var(--mono);text-align:right}.chartrow:nth-child(2n){background:#86e5fd04}.chartrow:hover{background:#87d2f00b}.chartrow em{display:inline-block;min-width:43px;color:var(--muted);font:13px var(--mono)}.chartrow>div:first-child{text-align:left;font:14px system-ui,"Microsoft YaHei";color:var(--soft)}.chartrow>div:nth-child(3){color:var(--amber)}.chartrow>div:nth-child(4){color:var(--blue)}.chartrow b{font-weight:600;color:var(--ink)}.chartrow .trace{padding:7px 0;display:grid;gap:4px;height:100%;align-content:center;background:repeating-linear-gradient(90deg,#88ceed16 0,#88ceed16 1px,transparent 1px,transparent 25%)}.trace i{height:5px;border-radius:0 2px 2px 0;min-width:1px;background:linear-gradient(90deg,#60b7d1,#8de8ff)}.trace i:first-child{background:#e1ab72}.chartrow.head{min-height:29px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--rule)}.chartrow.head div,.chartrow.head b{font:12px system-ui;color:var(--muted)}.note,.foot{font-size:13px;line-height:1.95;color:#9eb5c4;margin-top:15px}.note strong{color:var(--ink);font-weight:500}.note:empty{display:none}.tag{font:12px var(--mono);color:#acbfd1;letter-spacing:0}.split{display:grid;grid-template-columns:1fr .92fr;gap:42px;align-items:start}.split p{margin-top:13px;max-width:58ch}.result{border-radius:8px;padding:21px 23px;background:#0b1925;border:1px solid var(--rule);min-width:0}.result p{font-size:14px;margin:0}.result .line{align-items:center;gap:8px}.result h3{font-weight:550}.result .right{justify-content:flex-end}.result button{padding:10px 15px}.result progress{margin:14px 0;height:5px;display:block;width:100%;accent-color:var(--blue)}progress::-webkit-progress-bar{background:#234153}progress::-webkit-progress-value{background:var(--blue)}#local{margin-top:12px;color:var(--blue);font:14px/1.7 var(--mono);word-break:break-word}#local:empty{display:none}#local b{font-size:21px;font-weight:600}#local span{color:var(--soft);font-size:13px}details{margin-top:16px;border:1px solid var(--rule);border-radius:6px;background:#08131f}summary{color:var(--blue);cursor:pointer;outline-offset:2px;font-size:14px;padding:13px 17px}details[open]>summary{border-bottom:1px solid var(--rule)}.inner{padding:0 17px 16px;overflow:auto}.inner p{margin-top:10px;font-size:14px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font:14px/1.65 var(--mono);white-space:nowrap;color:#ccdfed}td,th{text-align:right;border-bottom:1px solid #bce0ff1c;padding:9px 10px}th,td:first-child{text-align:left;font:14px system-ui,"Microsoft YaHei"}th{text-align:right;color:var(--muted)}th:first-child{text-align:left}tr.low{background:#7bdfef0d;color:var(--blue)}code{font:13px/1.8 var(--mono);word-break:break-all;color:#bed7e9}.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin:17px 0 12px;color:var(--soft);font-size:14px}.bar output{font:14px var(--mono);color:var(--blue)}.proof{width:100%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:black;--cut:50%;isolation:isolate}.proof img,.proof canvas,.proof input{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;user-select:none;display:block;margin:0}.proof #before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.proof .divider{position:absolute;width:2px;left:var(--cut);background:#cff6ffdd;box-shadow:0 0 9px #022c35;top:0;bottom:0;transform:translateX(-1px)}.divider:before{content:'‹  ›';position:absolute;left:50%;top:50%;background:#092132ed;border:1px solid var(--blue);width:40px;height:40px;line-height:35px;color:var(--blue);border-radius:50%;text-align:center;transform:translate(-50%,-50%);font-size:22px}.proof input{opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}.proof input::-webkit-slider-thumb{width:1px;height:1px;appearance:none}.proof:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:3px}.proof label{display:block;position:absolute;top:17px;left:18px;padding:5px 11px;border:1px solid #d7e8fa30;background:#08121ed9;font-size:13px;border-radius:4px;color:var(--amber)}.proof .after{left:auto;right:18px;color:var(--blue)}.proof canvas{display:none}.proof.diff canvas{display:block}.proof.diff :is(.divider,input,label){display:none}.checks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:19px 0 24px}.checks article{border-left:2px solid #74d9ed57;padding-left:18px}.checks strong{color:#d7f6ff;font:22px var(--mono);display:block}.checks p{font-size:14px;line-height:1.8;margin-top:6px}.checks h3{font-size:15px;color:#bfd8e6;margin-top:6px}footer{padding:25px 0 48px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:880px){main{width:93%}.machine{display:none}.hero{padding:32px 0 23px}.chartrow{grid-template-columns:143px 1fr 63px 63px 57px;column-gap:9px}.split{grid-template-columns:1fr;gap:17px}.split p{max-width:none}.checks{gap:14px}.stat em{font-size:12px}.stat{padding:19px 15px}.stat small{font-size:13px}.stat strong{font-size:34px}}
+@media(max-width:680px){body{font-size:14px}main{width:92%}header{padding:17px 0 15px;gap:12px}.brand{font-size:16px;gap:5px}.brand svg{width:30px;height:34px}.brand small{font-size:7px}.tools{gap:6px}.tools button,.tools a{padding:8px 9px;font-size:12px}.tools .more{display:none}.hero{padding:25px 0 19px}.hero p{font-size:13px}.eyebrow{font-size:11px}.stats{display:block}.stat+.stat{border-left:0;border-top:1px solid var(--rule)}.stat{display:grid;grid-template-columns:minmax(122px,1fr) auto;align-items:center;gap:4px 8px;padding:15px 14px}.stat strong{grid-column:1;grid-row:2;margin:0;font-size:30px}.stat strong i{font-size:13px}.stat small{font-size:13px;grid-column:1/-1}.stat em{grid-column:2;grid-row:2;text-align:right;margin:0;white-space:normal;font-size:12px}.stat p{grid-column:1/-1;font-size:12px}section{padding:26px 0}.line{gap:10px}.tabs{gap:2px}.tabs button{padding:7px 9px;font-size:13px}.chartrow{grid-template-columns:90px minmax(16px,1fr) 47px 47px 44px;font-size:12px;column-gap:5px;min-height:48px}.chartrow>div:first-child{font-size:12px}.chartrow em{display:block;font-size:11px}.chartrow .trace i{height:6px}.charttop{margin:17px 0 4px}.legend{gap:12px}.legend b{font-size:12px}.chartrow.head div,.chartrow.head b{font-size:11px}.note,.foot{font-size:12px}.checks{grid-template-columns:1fr;gap:19px}.index{margin-right:9px}.proof label{top:7px;left:7px;padding:2px 7px;font-size:11px}.proof .after{right:7px}.result{padding:15px}.result button{font-size:13px;padding:9px 12px}.bar,.bar output{font-size:13px}td,th{font-size:12px}td:first-child{font-size:13px}.divider:before{width:32px;height:32px;line-height:27px;font-size:17px}}
+@media(max-width:355px){.tabs button{font-size:12px;padding:7px 5px}.chartrow{grid-template-columns:75px minmax(10px,1fr) 43px 43px 41px;column-gap:4px;font-size:11px}.tools button,.tools a{padding:6px}.stat{grid-template-columns:1fr}.stat em{grid-column:1;grid-row:3;text-align:left}.stat strong{font-size:28px}h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 56 50" width="46" height="44" fill="none" aria-hidden="true"><path d="M6 40 28 3 48 39 29 27 26 21 26 30Z" fill="#e8f6ff"/><path d="m17 41 9-8 3-2 5 9-6-3Z" fill="#7ee6ff"/><path d="M5 35C-9 46 4 50 30 35S64 9 46 14" stroke="#7ce6ff" stroke-width="2.2"/><path d="M31 15 42 35 29 27Z" fill="#9cb5c5"/></svg><div>视界远征<small>HORIZON EXPEDITION</small></div></div>
+<div class="tools"><button id="raw">下载<span class="more">原始</span>数据</button><a class="btn primary" href="Horizon.html">进入模拟 ↗</a></div></header>
+<div class="hero"><div><div class="eyebrow">HORIZON　/　PERFORMANCE</div>
+<h1>性能实测与画面对照</h1>
+<p id="summary"></p></div><div class="machine"><b>GeForce RTX 4080 SUPER</b><br>Intel Core i7-13700F<br><span id="platform"></span></div></div>
+<div class="stats">
+<div class="stat"><small>三维绘制 · GPU 提速</small><strong id="gpuFactor"></strong><em id="gpuTimes"></em><p>固定 1080p 高精度，11 个场景等权。</p></div>
+<div class="stat"><small>舰桥视角 · 页面播放帧率</small><strong id="bridgeSpeed"></strong><em id="bridgeTimes"></em><p>含舰桥仪表、雷达与页面更新。</p></div>
+<div class="stat"><small>黑洞阴影轮廓 · 计算提速</small><strong id="cpuFactor"></strong><em id="cpuTimes"></em><p>仅在初始化或自旋等参数变化时计算。</p></div>
+</div>
+<section id="bench"><div class="line"><h2><span class="index">01</span>各航段的性能</h2><div class="tabs" id="modes" role="group" aria-label="测试项目">
+<button data-mode="gpu" aria-pressed="true">GPU 耗时</button><button data-mode="play" aria-pressed="false">播放帧率</button><button data-mode="soft" aria-pressed="false">软件绘制</button><button data-mode="auto" aria-pressed="false">自动模式</button></div></div>
+<div class="line charttop"><h3 id="aggregate"></h3><div class="legend"><span>上一版</span><span>优化版</span><b id="unit"></b></div></div>
+<div id="chart" aria-live="polite"></div><p class="note" id="method"></p><p class="note" id="detail"></p>
+<details id="endurance"><summary id="longTitle">4K 全程实测</summary><div class="inner"><p id="longNote"></p>
+<div class="scroll"><table><thead><tr><th>航程 / s</th><th>机位</th><th>编队</th><th>绘制帧数</th><th>平均 FPS</th></tr></thead><tbody id="longRows"></tbody></table></div>
+<p>本项仅测优化版。测试中保持 4 倍多重采样抗锯齿，开启性能仪表，时间倍率为 1。三维画面固定为 3840 × 2160。自旋与精度不变时，整段航程复用同一组光路与星云缓存。</p></div></details></section>
+<section id="rerun" class="split"><div><h2><span class="index">02</span>在本机复测阴影算法</h2>
+<p>旧算法对每个方向做 47 次二分。新版利用克尔黑洞临界曲线的解析斜率做分段插值，接近量化边界时再用牛顿法修正。</p>
+<p class="note">复测覆盖自旋 0 至 0.998，间隔 0.001。先逐点核对 1,022,976 个 16 位半径，再交替计时 5 轮，每轮使用全部 999 个自旋值。报告取单次平均耗时的中位数，计时不含绘制。</p></div>
+<div class="result"><div class="line"><h3>本机计算</h3><div class="right"><button id="exportLocal" hidden>保存结果</button><button class="primary" id="run">开始复测</button></div></div><progress value="0" max="1" aria-label="算法测试进度" id="progress"></progress>
+<p id="status" role="status">浏览器将在独立线程里运行两版代码，通常需要数十秒。数据留在本机，可随时停止。</p><div id="local"></div></div>
+</section>
+<section><div class="line"><h2><span class="index">03</span>画面保真度</h2>
+<div class="tabs" role="group" aria-label="画面比较"><button id="compare" aria-pressed="true">左右对照</button><button id="diff" aria-pressed="false">差值 ×8</button></div></div>
+<div class="bar"><span id="shot"></span><output id="similarity"></output></div>
+<div class="proof" id="proof"><img id="after" alt="优化版航程画面" src="PROOF_OPTIMIZED"><img id="before" alt="上一版航程画面" src="PROOF_ORIGINAL">
+<canvas id="delta" width="1600" height="900" aria-label="逐像素各通道的绝对差值放大八倍"></canvas>
+<label for="cut">上一版</label><label class="after" for="cut">优化版</label><div class="divider"></div><input aria-label="调整新旧画面的分界位置" id="cut" type="range" min="0" max="100" step=".1" value="50"></div>
+<p class="note" id="proofNote">左右拖动分界线查看原始无损截图。这里选取 13 对固定帧里亮度结构相似度最低的一对。不同的光路插值和辉光采样会带来细微差异。</p>
+<details id="table"><summary>查看 13 组画面的数值对照</summary><div class="inner"><div class="scroll"><table><thead><tr><th>航程与机位</th><th>自旋 χ</th><th>平均绝对差</th><th>均方根差</th><th>PSNR / dB</th><th>SSIM</th><th>复测 SSIM</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>1600 × 900，高精度，隐藏仪表。RGB 差值以 0 至 255 为单位。SSIM 对亮度使用互不重叠的 8 × 8 区块，并在完整区块上取平均，越接近 1 表示结构越相似。该项只比较成像结果，无法验证物理模型。</p><p id="recheck"></p></div></details>
+</section>
+<section><h2><span class="index">04</span>数值与安全检查</h2>
+<div class="checks"><article><strong id="precision"></strong><h3>阴影采样差异</h3><p id="offset"></p></article><article><strong id="camera"></strong><h3>镜头进入舰体包围球的次数</h3><p>四种编队，12,000 个跟拍位置和 20,000 个自由环绕位置，覆盖九艘舰。</p></article><article><strong>4,702,176</strong><h3>舰体间距检查</h3><p>逐对检查相邻帧之间的运动。最小净距约 0.655 个场景单位，设定安全余量为 0.64。</p></article></div>
+<p class="note">默认轨道到达外视界的固有时约 33,575.668 秒。粗步长 1/32 对应的细步解与独立求积参考值相差约 2.15 微秒。此数值只反映该模型的积分误差。白洞和连接通道采用科幻设定。按 P 可在模拟中查看六档步长对照。</p>
+<details><summary>测试环境、版本校验与复现方法</summary><div class="inner">
+<p id="environment"></p><p>GPU 测试统一预热，剔除初次编译、纹理构建和读回，计时使用 WebGL 2 的异步查询。播放测试通过页面绘制计数与动画回调的时间戳统计，受浏览器调度和显示刷新限制。不同设备的结果会变化。</p>
+<p>自动模式在相同窗口内计时，各版本可自行调整内部渲染尺寸。软件绘制由 SwiftShader 模拟无硬件加速的情形。</p>
+<p>在主网页按 B 可查看实际播放帧率、页面提交时间、GPU 抽样和帧间隔 P95。源码包附有上一版网页和复测脚本。点页首的下载按钮可保存本报告的计时与校验记录。</p>
+<p>上一版 SHA-256<br><code id="hashBase"></code></p><p>优化版 SHA-256<br><code id="hashNew"></code></p></div></details>
+</section>
+<footer class="line"><span>视界远征　/　离线性能报告　·　2026.12.12</span><a href="#bench">返回性能图表 ↑</a></footer>
+</main>
+<script type="text/plain" id="worker">/*WORKER*/</script>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),write=(id,v)=>$(id).textContent=v;
+const mean=a=>a.reduce((s,n)=>s+n,0)/a.length,median=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
+const num=(x,n=1)=>x.toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n});
+const unitName=['舰队','舰桥','自由'];
+const title=t=>t<40?'接近':t<78?'捕获':t<98?'通道':t<128?'喷出':'抵达';
+const summary=(key,filter=()=>true)=>['base','new'].map(v=>mean(data[key].filter(g=>g.version===v).flatMap(g=>g.records.filter(filter).map(r=>r.fps??r.med))));
+const g=summary('gpu'),play=summary('play'),bridge=summary('play',r=>r.name.endsWith('/c1'));
+const cpu=[median(data.cpu.slow),median(data.cpu.quick)];
+const showPair=(pair,n,unit)=>pair.map(x=>num(x,n)).join(' → ')+' '+unit;
+write('summary','高精度下，三维绘制平均节省 '+num(100*(1-g[1]/g[0]))+'% 的 GPU 时间。第一人称舰桥的平均帧率提高到原来的 '+num(bridge[1]/bridge[0],2)+' 倍。超过百倍的提速仅对应阴影轮廓计算。');
+write('platform','Edge '+data.gpu[0].browser);
+write('gpuFactor',num(g[0]/g[1],2)+'×');write('gpuTimes',showPair(g,3,'ms'));
+$('bridgeSpeed').innerHTML=num(bridge[1])+'<i> FPS</i>';write('bridgeTimes',showPair(bridge,1,'FPS'));
+write('cpuFactor',num(data.cpu.factor)+'×');write('cpuTimes',showPair(cpu,2,'μs'));
+write('environment',data.cpuName+'　·　GeForce RTX 4080 SUPER　·　Windows / Edge '+data.gpu[0].browser+'　·　Node.js '+data.node+'。静态算法的报告数据来自 Node.js，本页复测使用浏览器的 Web Worker。');
+write('hashBase',data.hashes.base);write('hashNew',data.hashes.new);
+const duration=data.endurance;
+write('longTitle','4K 全程实测　·　150 秒　·　平均 '+num(duration.frames/duration.elapsed)+' FPS');
+write('longNote','共绘制 '+num(duration.frames,0)+' 帧。每 10 秒切换机位，依次进入九艘舰的舰桥，期间完成四次编队切换。记录到的最小净距为 '+duration.minClearance.toFixed(3)+' 个场景单位。');
+const fleet=['惊蛰','天枢','天璇','天玑','天权','玉衡','开阳','摇光','望舒'];
+$('longRows').innerHTML=duration.records.map((r,i)=>'<tr><td>'+i*10+' – '+(i+1)*10+'</td><td>'+unitName[r.cam]+(r.cam?' · '+fleet[r.id]:'跟拍')+'</td><td>'+['楔形','横列','梯状','菱形'][r.form]+'</td><td>'+num(r.count,0)+'</td><td>'+num(r.fps)+'</td></tr>').join('');
+write('camera',data.camera.map(g=>num(g.records.reduce((s,r)=>s+r.n,0),0)).join(' → '));
+write('precision',data.cpu.changed+' / '+num(data.cpu.samples,0));write('offset','比较量化后的轮廓半径。浮点中心偏移量的最大绝对差为 '+data.cpu.maxOffset.toExponential(2)+'。');
+const descriptions={
+ gpu:'同一台 RTX 4080 SUPER，以旧、新、新、旧的顺序测量。每个场景每轮 5 组，每组 24 帧，取组均值的中位数，再平均两轮。包含星空、吸积盘、舰队和后处理，不含二维仪表和浏览器合成。',
+ play:'两轮测试交换先后顺序。每个片段先等待 22 次动画回调，再记录至少 2.4 秒的实际页面绘制次数。旧版舰桥帧率波动较大，表中列出两轮的均值。外部镜头多数已接近测试环境的 240 Hz 调度上限。',
+ soft:'SwiftShader 软件绘制。高精度固定为 960 × 540，每个场景 3 组，每组 3 帧。用同步读回等待三维绘制完成，取每组平均耗时的中位数。该测试含 CPU 提交与同步开销。',
+ auto:'SwiftShader 软件绘制。两版窗口均为 1366 × 768，均使用自动模式。内部三维分辨率不同，帧率变化同时包含算法优化与主动降采样的影响。'
+};
+function chart(key){
+ const group=data[key],fps=key==='play'||key==='auto',unit=fps?'FPS':'ms';
+ const avg=summary(key);
+ const rows=group[0].records.map(({name},i)=>{
+  const [t,v]=name.split('s/c').map(Number);
+  const pair=['base','new'].map(ver=>mean(group.filter(g=>g.version===ver).map(g=>g.records[i].fps??g.records[i].med)));
+  return {t,v,pair,gain:fps?pair[1]/pair[0]:pair[0]/pair[1]}
+ }).sort((a,b)=>a.t-b.t);
+ const max=Math.max(...rows.flatMap(r=>r.pair))*1.025;
+ const names={gpu:'三维绘制',play:'播放帧率',soft:'同步耗时',auto:'自动帧率'};
+ const dec=key==='gpu'?3:key==='auto'?2:1;
+ write('aggregate',names[key]+'均值　'+showPair(avg,dec,unit));
+ write('unit',unit+' · '+(fps?'越高越好':'越低越好'));
+ $('chart').innerHTML='<div class="chartrow head"><div>时刻与机位</div><span></span><div>上一版</div><div>优化版</div><b>速度比</b></div>'+
+ rows.map(({t,v,pair,gain})=>'<div class="chartrow"><div><em>'+t+' s</em> '+title(t)+' · '+unitName[v]+'</div><div class="trace" aria-hidden="true">'+pair.map(x=>'<i style="width:'+(x*100/max)+'%"></i>').join('')+'</div>'+pair.map(x=>'<div>'+x.toFixed(dec)+'</div>').join('')+'<b>'+gain.toFixed(2)+'×</b></div>').join('');
+ write('method',descriptions[key]);
+ let note='';
+ if(key==='auto'){
+  const sizeText=group.map(g=>[...new Set(g.records.map(r=>r.size.join(' × ')))].join(' 或 '));
+  note='各片段采样结束时，上一版内部尺寸为 '+sizeText[0]+'，优化版为 '+sizeText[1]+'。请切换至「软件绘制」查看相同分辨率下的结果。'
+ }
+ if(key==='play'){
+  const range=ver=>{const a=group.filter(g=>g.version===ver).flatMap(g=>g.records.filter(r=>r.name.endsWith('c1')).map(r=>r.fps));return num(Math.min(...a))+' 至 '+num(Math.max(...a))};
+  note='两个舰桥片段共四次采样。上一版为 '+range('base')+' FPS，优化版为 '+range('new')+' FPS。'
+ }
+ write('detail',note);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===key))
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>chart(b.dataset.mode));
+chart('gpu');
+function save(file,value){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+$('raw').onclick=()=>save('Horizon-measurements.json',data);
+let task=null,localResult=null;
+$('exportLocal').onclick=()=>{if(localResult)save('Horizon-local.json',localResult)};
+function stop(){
+ if(task)task.terminate();
+ task=null;
+ write('run','开始复测')
+}
+function fail(){
+ stop();write('status','浏览器未能运行测试线程。可用 Edge 或 Chrome 打开本地文件，或运行源码包里的 verify-optics.cjs。')
+}
+$('run').onclick=()=>{
+ if(task){stop();write('status','测试已停止。点击开始可重新计时。');$('progress').value=0;return}
+ localResult=null;$('exportLocal').hidden=true;write('local','');write('run','停止测试');$('progress').value=0;
+ write('status','正在准备本机复测…');
+ try{
+  const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
+  task=new Worker(url);URL.revokeObjectURL(url);
+  const current=task;
+  task.onerror=()=>{if(current===task)fail()};
+  task.onmessage=({data:d})=>{
+    if(current!==task)return;
+    $('progress').value=d.progress;
+    if(d.checking)write('status','正在核对新旧半径数据　'+d.checking+' / 999 组自旋');
+    if(d.pair)write('status','正在交替运行两版算法　第 '+d.pair+' / 5 轮');
+    if(d.done){
+      stop();const r=d.result;localResult=r;
+      write('status','本机测试完成。'+num(r.samples,0)+' 个采样值'+(r.changed?'中有 '+r.changed+' 个不同。':'全部一致。'));
+      $('local').innerHTML='<b>'+num(r.factor)+'×</b>　'+showPair([median(r.slow),median(r.quick)],2,'μs')+'<br><span>每次计算一条完整的 1,024 点轮廓</span>';
+      $('exportLocal').hidden=false;write('run','再次复测')
+    }
+  }
+ }catch(_){fail()}
+};
+const position=f=>{const [t,v=0,s=600]=f.split('.')[0].split('-').map(Number);return {t,v,spin:(s/1000).toFixed(3),label:t+' s · '+title(t)+' · '+unitName[v]}};
+const worst=data.image.find(v=>v.frame===data.proof);
+const secondRow=new Map(data.recheck.map(s=>[s.frame,s.SSIM]));
+const maxSpread=Math.max(...data.image.map(s=>Math.abs(s.SSIM-secondRow.get(s.frame))));
+write('recheck','从源码包独立构建，在同一台电脑上再捕获 13 对画面。两次测量的 SSIM 最大绝对差为 '+maxSpread.toFixed(6)+'，复测最低值为 '+Math.min(...secondRow.values()).toFixed(6)+'。不同设备和显卡驱动的采样可能有差异。');
+write('shot',position(worst.frame).label+'　/　1600 × 900');
+write('similarity','SSIM '+worst.SSIM.toFixed(6)+'　·　PSNR '+worst.PSNR.toFixed(2)+' dB');
+$('rows').innerHTML=data.image.slice().sort((a,b)=>position(a.frame).t-position(b.frame).t).map(row=>{
+ const p=position(row.frame);
+ return '<tr'+(row===worst?' class="low"':'')+'>'+[p.label,p.spin,row.mad.toFixed(4),row.rms.toFixed(3),row.PSNR.toFixed(2),row.SSIM.toFixed(6),secondRow.get(row.frame).toFixed(6)].map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+}).join('');
+$('cut').oninput=()=>{$('proof').style.setProperty('--cut',$('cut').value+'%')};
+let prepared=false;
+const explanation=$('proofNote').textContent;
+function view(diff){
+ $('proof').classList.toggle('diff',diff);
+ $('compare').setAttribute('aria-pressed',!diff);$('diff').setAttribute('aria-pressed',diff);
+ write('proofNote',diff?'各颜色通道的绝对差值放大 8 倍，完全相同的部分显示为黑色。亮点代表采样差异。':explanation)
+}
+$('compare').onclick=()=>view(false);
+$('diff').onclick=async()=>{
+ if(!prepared){
+  const context=$('delta').getContext('2d',{willReadFrequently:true});
+  await Promise.all([$('after').decode(),$('before').decode()]);
+  function raw(id){context.drawImage($(id),0,0);return context.getImageData(0,0,1600,900)}
+  const p=raw('after'),q=raw('before');
+  for(let i=0;i<p.data.length;i+=4)for(let j=0;j<3;j++)p.data[i+j]=8*Math.abs(p.data[i+j]-q.data[i+j]);
+  context.putImageData(p,0,0);prepared=true
+ }
+ view(true)
+}
+</script></body></html>

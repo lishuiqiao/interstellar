@@ -1,0 +1,15 @@
+# Local runs and downloads
+/work/
+node_modules/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.log
+*.zip
+*.csv
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

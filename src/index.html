@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#050a10">
+<title>视界远征 · Horizon Expedition</title>
+<style>/*style*/</style></head>
+<body>
+<canvas id="space" aria-label="舰群穿越卡冈图雅的三维模拟"></canvas>
+<div id="display">
+<div id="shade"></div>
+<canvas id="coaming" aria-hidden="true"></canvas>
+<canvas id="hud"></canvas>
+<header>
+<div class="brand"><svg viewBox="0 0 56 50" width="52" height="48" fill="none" aria-hidden="true"><path d="M6 40 28 3 48 39 29 27 26 21 26 30Z" fill="#e8f6ff"/><path d="m17 41 9-8 3-2 5 9-6-3Z" fill="#7ee6ff"/><path d="M5 35C-9 46 4 50 30 35S64 9 46 14" stroke="#7ce6ff" stroke-width="2.2"/><path d="M31 15 42 35 29 27Z" fill="#9cb5c5"/></svg><div>视界远征<small>HORIZON EXPEDITION</small></div></div>
+<nav class="views surface" aria-label="视角">
+<button class="active" data-cam="0" title="舰队跟随  1"><i data-i="follow"></i><span>舰队跟随</span></button>
+<button data-cam="1" title="舰桥视角  2"><i data-i="bridge"></i><span>舰桥视角</span></button>
+<button data-cam="2" title="自由环绕  3"><i data-i="orbit"></i><span>自由视角</span></button>
+</nav>
+<div class="tools">
+<button id="audio" data-i="mute" title="播放配乐与引擎声"></button>
+<button id="settings" data-i="sliders" title="影音设置"></button>
+<button id="help" data-i="help" title="操作指南  ?"></button>
+<b></b><button id="full" data-i="expand" title="切换全屏  F"></button>
+</div></header>
+<div id="telemetry">
+<div class="eyebrow"><em></em><span id="live">实时遥测</span><span class="rule"></span></div>
+<div id="data"><div class="metric"><span>引力场强</span><div><strong id="gravity">1,057</strong> <small id="gUnit">m/s²</small></div></div>
+<canvas id="graph"></canvas>
+<div class="metric"><span>相对速度</span><div><strong id="speed">0.288</strong> <small>c</small></div></div>
+<div class="metric"><span>潮汐加速度差</span><div><strong id="tide">0.725</strong> <small id="tidUnit">μm/s²</small></div></div></div>
+<div id="alternative"></div></div>
+<div id="shipNav" class="surface"><button id="prev" data-i="prev" title="上一艘 Q"></button><button id="choose"><span id="shipName">01 / 惊蛰</span><i data-i="down"></i></button><button id="next" data-i="next" title="下一艘 E"></button></div>
+<aside id="diag" hidden aria-label="渲染性能">
+<div><strong id="diagHz">—</strong><span id="diagRender"></span></div>
+<canvas id="diagGraph" width="360" height="64" aria-hidden="true"></canvas>
+<div><span>CPU</span><bdi id="diagCpu">—</bdi><span>GPU</span><bdi id="diagGpu">—</bdi></div>
+<div><span>帧间隔 P95</span><bdi><span id="diagP">—</span> ms</bdi></div></aside>
+<div id="notice" role="status"></div>
+<div id="actions">
+<div class="group">
+<button id="pilot" class="chip"><i data-i="pilot"></i><span>自动领航</span></button>
+<button id="form" class="chip"><i data-i="fleet"></i><span>楔形编队</span><i data-i="up"></i></button>
+</div>
+<div class="group">
+<button id="lab" class="chip"><i data-i="wave"></i><span>物理参数</span></button>
+<button id="terminal" class="chip"><i data-i="panel"></i><span>舰载控制台</span><kbd>Tab</kbd></button>
+</div></div>
+<footer>
+<div class="transport"><button id="reset" data-i="reset" title="返回起点  R"></button><button id="pause" data-i="pause" title="播放 / 暂停  空格"></button>
+<div class="clock"><span id="time">00:00</span><small> / 02:30</small></div></div>
+<div id="scrub">
+<div id="phaseNames"></div>
+<div id="track"><div id="progressBar"><div id="fill"></div></div><div id="nodes"></div><div id="locator"></div></div>
+<input id="seek" type="range" min="0" max="150" step=".01" value="0" aria-label="航程时间">
+</div>
+<div class="endTools"><button id="rate">1× <i data-i="up"></i></button><b></b><button id="hide" data-i="eye" title="隐藏界面  H"></button></div>
+</footer>
+<div id="pop" class="surface"></div>
+<div id="stick"><div></div></div><button id="burn">推进</button>
+</div>
+<button id="show" class="surface" data-i="eye" title="恢复界面  H"></button>
+<div id="overlay">
+<article id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+<div class="sweep"></div><div class="panelHead"><div><small id="panelCode">HE  /  01</small><h2 id="panelTitle">舰载控制台</h2></div>
+<button id="close" data-i="x" title="关闭  ESC"></button></div>
+<div id="tabs"></div><section id="body"></section>
+</article></div>
+<div id="boot"><strong>视界远征</strong><span>正在初始化引力场…</span></div>
+<noscript>需要启用 JavaScript 和 WebGL 才能运行。</noscript>
+<script>
+window.addEventListener('error',e=>{const b=document.getElementById('boot');if(b&&!b.hidden)b.querySelector('span').textContent='初始化失败，请用启用图形加速的 Edge 或 Chrome 打开。 '+e.message});
+</script>
+<!--code--></body></html>

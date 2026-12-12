@@ -1,0 +1,452 @@
+{
+  "elapsed": 150.00269999999927,
+  "frames": 32939,
+  "end": 150,
+  "minClearance": 0.6549999023867006,
+  "stats": {
+    "fps": 0.7407956144899621,
+    "cpuMs": 2.699999999254942,
+    "gpuMs": null,
+    "p95Ms": 1349.9,
+    "size": [
+      3840,
+      2160
+    ],
+    "samples": 2,
+    "traceBuilds": 1,
+    "atmosphereBuilds": 1,
+    "grid": [
+      2048,
+      1024
+    ],
+    "quickStars": false,
+    "msaa": 4,
+    "auto": false
+  },
+  "records": [
+    {
+      "t": 10.000100000000167,
+      "cam": 0,
+      "id": 0,
+      "form": 0,
+      "fps": 229.7954040919353,
+      "stats": {
+        "fps": 240,
+        "cpuMs": 0.4033333333209157,
+        "gpuMs": 2.6716159999999998,
+        "p95Ms": 4.300000000002911,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2298
+    },
+    {
+      "t": 20.00020000000046,
+      "cam": 1,
+      "id": 0,
+      "form": 0,
+      "fps": 220.7889605519724,
+      "stats": {
+        "fps": 233.7905236907736,
+        "cpuMs": 0.476333333303531,
+        "gpuMs": 2.5139199999999997,
+        "p95Ms": 4.400000000001456,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2208
+    },
+    {
+      "t": 30.000400000000504,
+      "cam": 1,
+      "id": 1,
+      "form": 0,
+      "fps": 233.5070052101737,
+      "stats": {
+        "fps": 237.62376237623764,
+        "cpuMs": 0.4553333334128062,
+        "gpuMs": 2.5845759999999998,
+        "p95Ms": 4.400000000001456,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2335
+    },
+    {
+      "t": 40.0005000000021,
+      "cam": 2,
+      "id": 2,
+      "form": 1,
+      "fps": 235.59528809425566,
+      "stats": {
+        "fps": 240,
+        "cpuMs": 0.3726666668429971,
+        "gpuMs": 2.317312,
+        "p95Ms": 4.299999999995634,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2356
+    },
+    {
+      "t": 50.000800000003174,
+      "cam": 1,
+      "id": 2,
+      "form": 1,
+      "fps": 223.22856685853873,
+      "stats": {
+        "fps": 207.1132695329243,
+        "cpuMs": 0.5486206896731566,
+        "gpuMs": 2.367488,
+        "p95Ms": 8.39999999999418,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2233
+    },
+    {
+      "t": 60.00090000000426,
+      "cam": 1,
+      "id": 3,
+      "form": 1,
+      "fps": 202.256631856935,
+      "stats": {
+        "fps": 200.71428571428572,
+        "cpuMs": 0.5701067616559857,
+        "gpuMs": 2.482176,
+        "p95Ms": 8.39999999999418,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2022
+    },
+    {
+      "t": 70.00110000000583,
+      "cam": 1,
+      "id": 4,
+      "form": 2,
+      "fps": 188.55663197463178,
+      "stats": {
+        "fps": 200.69995000357034,
+        "cpuMs": 0.5569395016998159,
+        "gpuMs": 3.030016,
+        "p95Ms": 8.400000000008733,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 1886
+    },
+    {
+      "t": 80.00120000000804,
+      "cam": 0,
+      "id": 0,
+      "form": 2,
+      "fps": 237.74754950990197,
+      "stats": {
+        "fps": 240.03840614498543,
+        "cpuMs": 0.3333333335320155,
+        "gpuMs": 2.518016,
+        "p95Ms": 4.300000000002911,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2377
+    },
+    {
+      "t": 90.00140000001018,
+      "cam": 1,
+      "id": 5,
+      "form": 2,
+      "fps": 197.1842252620378,
+      "stats": {
+        "fps": 206.4138275837453,
+        "cpuMs": 0.49204152241142973,
+        "gpuMs": 2.982912,
+        "p95Ms": 8.400000000008733,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 1972
+    },
+    {
+      "t": 100.00160000001226,
+      "cam": 1,
+      "id": 6,
+      "form": 3,
+      "fps": 192.43649595632007,
+      "stats": {
+        "fps": 199.28571428571428,
+        "cpuMs": 0.5702508961428023,
+        "gpuMs": 2.8928,
+        "p95Ms": 8.39999999999418,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 1925
+    },
+    {
+      "t": 110.0017000000144,
+      "cam": 0,
+      "id": 0,
+      "form": 3,
+      "fps": 239.2837493122593,
+      "stats": {
+        "fps": 240,
+        "cpuMs": 0.3496666666989525,
+        "gpuMs": 2.455552,
+        "p95Ms": 4.300000000017462,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2392
+    },
+    {
+      "t": 120.00190000001655,
+      "cam": 1,
+      "id": 7,
+      "form": 3,
+      "fps": 206.39380818573906,
+      "stats": {
+        "fps": 214.93050580312544,
+        "cpuMs": 0.5123333333060145,
+        "gpuMs": 1.993728,
+        "p95Ms": 8.300000000017462,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2064
+    },
+    {
+      "t": 130.00190000001749,
+      "cam": 2,
+      "id": 8,
+      "form": 0,
+      "fps": 238.6023860238958,
+      "stats": {
+        "fps": 239.98080153587603,
+        "cpuMs": 0.2963333331793547,
+        "gpuMs": 2.56,
+        "p95Ms": 4.2999999999883585,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2386
+    },
+    {
+      "t": 140.0020000000143,
+      "cam": 1,
+      "id": 8,
+      "form": 0,
+      "fps": 209.08327333811738,
+      "stats": {
+        "fps": 208.67459582650721,
+        "cpuMs": 0.47986348132275475,
+        "gpuMs": 2.5538559999999997,
+        "p95Ms": 8.39999999999418,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2091
+    },
+    {
+      "t": 150,
+      "cam": 0,
+      "id": 0,
+      "form": 0,
+      "fps": 239.40478809574407,
+      "stats": {
+        "fps": 240,
+        "cpuMs": 0.3323333334053556,
+        "gpuMs": 2.62656,
+        "p95Ms": 4.2999999999883585,
+        "size": [
+          3840,
+          2160
+        ],
+        "samples": 720,
+        "traceBuilds": 1,
+        "atmosphereBuilds": 1,
+        "grid": [
+          2048,
+          1024
+        ],
+        "quickStars": false,
+        "msaa": 4,
+        "auto": false
+      },
+      "count": 2394
+    }
+  ],
+  "sourceHash": "0dbb3828a47ea8b0ecab75d6d89a31ebcbedd3cf72de02e841d5208f46e6625b",
+  "browser": "159.0.4402.55",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": []
+}
